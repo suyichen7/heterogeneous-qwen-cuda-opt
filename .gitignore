@@ -26,6 +26,26 @@ outputs/
 # Generated experiment outputs and report files are not uploaded
 results/
 report/
+data/*.jsonl
+src/make_report.py
+src/make_report_docx.py
+
+# Legacy local-only scripts kept for reference
+run_quick.ps1
+run_rmsnorm_with_vsdevcmd.ps1
+scripts/bench_rmsnorm.py
+scripts/benchmark_inference.py
+scripts/build_cuda_presentation.mjs
+scripts/build_experiment_report.py
+scripts/build_report_from_teacher_template.py
+scripts/build_report_utf8_fixed.py
+scripts/env_check.py
+scripts/profile_inference_bottleneck.py
+scripts/render_template_preview.mjs
+scripts/test_artifact_import_template.mjs
+scripts/weight_only_quant_demo.py
+EXPERIMENT_DESIGN.md
+RESULTS_SUMMARY.md
 
 # Local model and dataset caches should not be uploaded
 .cache/

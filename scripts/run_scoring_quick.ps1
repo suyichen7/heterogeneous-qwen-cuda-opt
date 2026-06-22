@@ -39,7 +39,6 @@ Invoke-Step "bench_qwen_infer" @("src/bench_qwen_infer.py", "--lengths", "128", 
 Invoke-Step "bench_rmsnorm" @("src/bench_rmsnorm.py", "--repeat", "30", "--warmup", "5", "--prefer-standalone")
 Invoke-Step "bench_int8_linear" @("src/bench_int8_linear.py", "--repeat", "30", "--warmup", "5")
 Invoke-Step "make_plots" @("src/make_plots.py")
-Invoke-Step "make_report" @("src/make_report.py")
 
 Add-Content -Path $LogFile -Value "`nQuick run finished: $(Get-Date -Format s)" -Encoding UTF8
 Write-Host "Quick scoring run finished. Log: $LogFile"

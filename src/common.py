@@ -18,14 +18,12 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
 PLOTS_DIR = RESULTS_DIR / "plots"
 DATA_DIR = PROJECT_ROOT / "data"
-REPORT_DIR = PROJECT_ROOT / "report"
 
 
 def ensure_dirs() -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str] | None = None) -> None:
@@ -130,7 +128,21 @@ def torch_dtype(dtype_name: str):
 
 
 def get_default_model_path() -> Path:
-    return Path(
-        r"C:\Users\xyz\.cache\huggingface\hub\models--Qwen--Qwen2.5-1.5B-Instruct\snapshots\989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
-    )
+    env_path = os.environ.get("QWEN_MODEL_PATH")
+    if env_path:
+        return Path(env_path)
 
+    candidates = [
+        PROJECT_ROOT / "models" / "Qwen2.5-1.5B-Instruct",
+        Path.home()
+        / ".cache"
+        / "huggingface"
+        / "hub"
+        / "models--Qwen--Qwen2.5-1.5B-Instruct"
+        / "snapshots"
+        / "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    return candidates[0]
