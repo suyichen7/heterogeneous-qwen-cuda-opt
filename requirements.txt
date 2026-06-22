@@ -1,0 +1,10 @@
+torch
+transformers
+accelerate
+sentencepiece
+safetensors
+numpy
+psutil
+pyarrow
+pillow
+python-docx

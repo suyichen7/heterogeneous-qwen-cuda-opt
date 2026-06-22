@@ -1,0 +1,47 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+*.obj
+*.pdb
+*.exp
+*.lib
+*.dll
+*.so
+*.cu.obj
+
+# PyTorch / CUDA extension cache artifacts
+cuda_ext/build/
+outputs/
+
+# Generated experiment outputs and report files are not uploaded
+results/
+report/
+
+# Local model and dataset caches should not be uploaded
+.cache/
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Large generated logs can be regenerated
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
